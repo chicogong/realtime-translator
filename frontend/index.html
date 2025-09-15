@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实时翻译语音同传</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌐 实时翻译语音同传</h1>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">未连接</span>
+            </div>
+        </header>
+
+        <div class="settings-panel">
+            <div class="setting-group">
+                <label for="sourceLanguage">源语言</label>
+                <select id="sourceLanguage">
+                    <option value="zh-CN">中文</option>
+                    <option value="en-US">English</option>
+                    <option value="ja-JP">日本語</option>
+                    <option value="ko-KR">한국어</option>
+                    <option value="es-ES">Español</option>
+                    <option value="fr-FR">Français</option>
+                    <option value="de-DE">Deutsch</option>
+                    <option value="ru-RU">Русский</option>
+                    <option value="pt-BR">Português</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label for="targetLanguage">目标语言</label>
+                <select id="targetLanguage">
+                    <option value="en-US">English</option>
+                    <option value="zh-CN">中文</option>
+                    <option value="ja-JP">日本語</option>
+                    <option value="ko-KR">한국어</option>
+                    <option value="es-ES">Español</option>
+                    <option value="fr-FR">Français</option>
+                    <option value="de-DE">Deutsch</option>
+                    <option value="ru-RU">Русский</option>
+                    <option value="pt-BR">Português</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label for="mode">模式</label>
+                <select id="mode">
+                    <option value="push-to-talk">Push to Talk</option>
+                    <option value="continuous">连续监听</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label for="volume">音量</label>
+                <input type="range" id="volume" min="0" max="100" value="80">
+                <span id="volumeValue">80%</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="conversation-panel">
+                <div class="conversation-header">
+                    <h3>对话记录</h3>
+                    <button id="clearHistory" class="btn-secondary">清空</button>
+                </div>
+                <div id="conversationHistory" class="conversation-history"></div>
+            </div>
+
+            <div class="controls-panel">
+                <div class="audio-visualizer">
+                    <canvas id="audioCanvas" width="300" height="100"></canvas>
+                </div>
+
+                <div class="record-controls">
+                    <button id="recordBtn" class="record-btn">
+                        <svg class="mic-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                        <span class="record-text">按住说话</span>
+                    </button>
+                </div>
+
+                <div class="current-transcription">
+                    <div class="transcription-label">当前识别</div>
+                    <div id="currentText" class="transcription-text"></div>
+                </div>
+
+                <div class="audio-controls">
+                    <button id="muteBtn" class="btn-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                    </button>
+                    <button id="pauseBtn" class="btn-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="6" y="4" width="4" height="16"></rect>
+                            <rect x="14" y="4" width="4" height="16"></rect>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span class="stat-label">已翻译</span>
+                <span id="translatedCount" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">延迟</span>
+                <span id="latency" class="stat-value">0ms</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">音频队列</span>
+                <span id="audioQueue" class="stat-value">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
